@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "PunditRival: a football model scored against Pinnacle's closing line, 10,930 matches"
+message: "If you use this dataset, please cite it."
+type: dataset
+authors:
+  - name: "PunditRival"
+    website: "https://punditrival.com"
+abstract: >-
+  Per-match data behind a walk-forward test of a Dixon-Coles football model against Pinnacle's
+  margin-free closing price: 10,930 matches in nine European leagues, 5 August 2022 to 14 January 2026.
+  1X2 multiclass log loss 0.9866 for the model against 0.9628 for the closing line, so the market is the
+  more accurate of the two in every league in the sample. Includes raw opening and closing prices, so any
+  margin-removal method can be applied instead of ours.
+keywords:
+  - football
+  - soccer
+  - forecasting
+  - probability calibration
+  - log loss
+  - closing line
+  - Dixon-Coles
+license: CC-BY-4.0
+url: "https://punditrival.com/research/ai-vs-bookmakers"
+date-released: "2026-12-02"
