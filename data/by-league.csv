@@ -1,15 +1,20 @@
 # PunditRival model vs Pinnacle closing line, 10930 matches, 2022-08-05 to 2026-01-14
 # Walk-forward Dixon-Coles model; 1X2 multiclass log loss, lower is better; margin removed from Pinnacle prices.
+# pinnacle_open_log_loss is the same score on Pinnacle's OPENING price. open_to_close_gain = open minus close,
+# so positive means the closing price was the more accurate of the two. Its 95% interval comes from a PAIRED
+# bootstrap over matches (3,000 resamples, fixed seed); an interval spanning zero means the change cannot be
+# separated from noise at this sample size - not that there is no change.
+# margin_open / margin_close are the mean bookmaker overround, sum(1/price) - 1, at each point.
 # Licence: CC BY 4.0 - free to reuse with attribution and a link to https://punditrival.com/research/ai-vs-bookmakers
-# Generated 2026-11-19T07:24:40Z
-league_code,league,matches,model_log_loss,pinnacle_close_log_loss,gap,model_hit_rate,pinnacle_hit_rate
-E1,Championship,1894,1.052160,1.034336,0.017825,0.455649,0.467793
-SC0,Scottish Premiership,732,0.952193,0.932033,0.020160,0.549180,0.556011
-I1,Serie A,1329,0.990875,0.967863,0.023012,0.524454,0.533484
-SP1,La Liga,1319,0.979804,0.956529,0.023275,0.532221,0.551933
-E0,Premier League,1341,0.974503,0.950300,0.024204,0.532438,0.557047
-F1,Ligue 1,1139,1.001239,0.976892,0.024348,0.524144,0.536435
-P1,Primeira Liga,1063,0.920424,0.894507,0.025917,0.569144,0.588899
-N1,Eredivisie,1053,0.948815,0.920109,0.028706,0.547009,0.570750
-D1,Bundesliga,1060,1.000191,0.968790,0.031401,0.525472,0.546226
-ALL,All nine leagues,10930,0.986639,0.962755,0.023884,0.522690,0.539250
+# Generated 2026-12-02T14:50:59Z
+league_code,league,matches,model_log_loss,pinnacle_open_log_loss,pinnacle_close_log_loss,gap,open_to_close_gain,open_to_close_ci_low,open_to_close_ci_high,margin_open,margin_close,model_hit_rate,pinnacle_hit_rate
+E1,Championship,1894,1.052160,1.036442,1.034336,0.017825,0.002107,-0.000789,0.004932,0.037231,0.031777,0.455649,0.467793
+SC0,Scottish Premiership,732,0.952193,0.932122,0.932033,0.020160,0.000089,-0.005701,0.005463,0.039415,0.033081,0.549180,0.556011
+I1,Serie A,1329,0.990875,0.970005,0.967863,0.023012,0.002141,-0.001269,0.005726,0.032657,0.027996,0.524454,0.533484
+SP1,La Liga,1319,0.979804,0.958160,0.956529,0.023275,0.001631,-0.002093,0.005332,0.032413,0.027948,0.532221,0.551933
+E0,Premier League,1341,0.974503,0.955256,0.950300,0.024204,0.004957,0.001519,0.008483,0.032860,0.028179,0.532438,0.557047
+F1,Ligue 1,1139,1.001239,0.977379,0.976892,0.024348,0.000487,-0.004032,0.004832,0.032174,0.027839,0.524144,0.536435
+P1,Primeira Liga,1063,0.920424,0.902893,0.894507,0.025917,0.008387,0.003749,0.013054,0.040753,0.033452,0.569144,0.588899
+N1,Eredivisie,1053,0.948815,0.927355,0.920109,0.028706,0.007247,0.002683,0.011833,0.041165,0.033896,0.547009,0.570750
+D1,Bundesliga,1060,1.000191,0.970105,0.968790,0.031401,0.001315,-0.002926,0.005423,0.032589,0.028301,0.525472,0.546226
+ALL,All nine leagues,10930,0.986639,0.965884,0.962755,0.023884,0.003128,,,,,0.522690,0.539250

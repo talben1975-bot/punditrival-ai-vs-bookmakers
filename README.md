@@ -13,12 +13,17 @@ nine leagues.** We publish that because a track record is only worth reading if 
 
 This repository is the per-match data behind that result, free to reuse under CC BY 4.0.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24493762.svg)](https://doi.org/10.5281/zenodo.24493762)
+
+The same data is archived on Zenodo with a DOI, so it can be cited in work that needs a fixed,
+versioned reference: <https://doi.org/10.5281/zenodo.24493762>.
+
 ## What is in here
 
 | File | What it is |
 |---|---|
 | `data/matches.csv` | 10,930 rows, one per match: both sides, the score, Pinnacle's opening and closing prices for all three outcomes, the best market price, and the model's own win/draw/loss probabilities |
-| `data/by-league.csv` | The same result aggregated per league: log loss and hit rate, model against market |
+| `data/by-league.csv` | The same result aggregated per league: log loss and hit rate, model against market, and - scored separately - Pinnacle's **opening** price, how much the price improved by kick-off, a 95% paired-bootstrap interval on that improvement, and the bookmaker's margin at both points |
 | `data/by-league-and-calibration.json` | Calibration buckets - how often calls rated 20-30%, 40-50% and so on actually came true |
 | `reproduce.py` | Recomputes both log losses and both hit rates from `matches.csv`. No dependencies beyond the standard library |
 | `METHODOLOGY.md` | How the model is fitted, how the bookmaker margin is removed, and what the columns mean |
@@ -52,6 +57,14 @@ per-league table in `data/by-league.csv` is there for exactly that.
   feature on the site and no accuracy figure has been published for them, so none is implied here.
 
 ## Licence and attribution
+
+### Cite this dataset
+
+> PunditRival (2026). *Football prediction model vs Pinnacle closing odds: 10,930 matches, nine European
+> leagues, 2022-2026* [Data set]. Zenodo. <https://doi.org/10.5281/zenodo.24493762>
+
+That DOI always resolves to the newest version. `CITATION.cff` in this repository carries the same
+reference in machine-readable form.
 
 CC BY 4.0. Use it, change it, publish on top of it - please credit **PunditRival** and link to
 <https://punditrival.com/research/ai-vs-bookmakers>, which is the home of this dataset and where the
