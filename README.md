@@ -21,6 +21,9 @@ versioned reference: <https://doi.org/10.5281/zenodo.24493762>.
 It is also on the Hugging Face Hub, where the rows can be browsed in the dataset viewer or
 loaded directly: <https://huggingface.co/datasets/Talebn1975/ai-vs-bookmakers>
 
+It is on Kaggle too, with the same files and description:
+<https://www.kaggle.com/datasets/talb1975/ai-vs-bookmakers-football-model-vs-pinnacle>
+
 ```python
 from datasets import load_dataset
 matches = load_dataset("Talebn1975/ai-vs-bookmakers", "matches", split="train")
