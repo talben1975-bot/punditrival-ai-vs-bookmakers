@@ -18,6 +18,14 @@ This repository is the per-match data behind that result, free to reuse under CC
 The same data is archived on Zenodo with a DOI, so it can be cited in work that needs a fixed,
 versioned reference: <https://doi.org/10.5281/zenodo.24493762>.
 
+It is also on the Hugging Face Hub, where the rows can be browsed in the dataset viewer or
+loaded directly: <https://huggingface.co/datasets/Talebn1975/ai-vs-bookmakers>
+
+```python
+from datasets import load_dataset
+matches = load_dataset("Talebn1975/ai-vs-bookmakers", "matches", split="train")
+```
+
 ## What is in here
 
 | File | What it is |
